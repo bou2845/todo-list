@@ -12,9 +12,10 @@ export const TODO_ACTIONS = {
 
 export const initialState = {
   todos: [
-    { id: 1, text: "Todo 1", isEditing: false, completed: true },
-    { id: 2, text: "Todo 2", isEditing: false, completed: false },
-    { id: 3, text: "Todo 3", isEditing: false, completed: false },
+    { id: 1, text: "Apprendre React", isEditing: false, completed: true },
+    { id: 2, text: "Faire la vaisselle", isEditing: false, completed: false },
+    { id: 3, text: "Jouer à FIFA", isEditing: false, completed: false },
+    { id: 4, text: "Appeler ma maman", isEditing: false, completed: false },
   ],
   filter: "all", // all, active, completed
 };
@@ -32,6 +33,17 @@ export const todoReducer = (state, action) => {
         ...state,
         todos: [...state.todos, action.payload],
       };
+
+    case TODO_ACTIONS.TOGGLE:
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload
+            ? { ...todo, completed: !todo.completed }
+            : todo
+        ),
+      };
+      
 
     // TODO: Implémentez les autres actions
   }

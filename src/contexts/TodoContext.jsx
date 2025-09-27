@@ -32,6 +32,13 @@ export const TodoProvider = ({ children }) => {
       });
     },
 
+    toggleTodo: (id) => {
+      dispatch({
+        type : TODO_ACTIONS.TOGGLE,
+        payload: id,
+      })
+    }    
+
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
   };
 
