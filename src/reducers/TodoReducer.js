@@ -44,7 +44,35 @@ export const todoReducer = (state, action) => {
         ),
       };
       
+    case TODO_ACTIONS.START_EDIT:
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload
+            ? { ...todo, isEditing: true }
+            : { ...todo, isEditing: false }
+        ),
+      };
 
+    case TODO_ACTIONS.CANCEL_EDIT:
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload
+            ? { ...todo, isEditing: false }
+            : todo
+        ),
+      };
+
+    case TODO_ACTIONS.UPDATE:
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload.id
+            ? { ...todo, text: action.payload.text, isEditing: false }
+            : todo
+        ),
+      };
     // TODO: Implémentez les autres actions
   }
 };

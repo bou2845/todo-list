@@ -36,8 +36,31 @@ export const TodoProvider = ({ children }) => {
       dispatch({
         type : TODO_ACTIONS.TOGGLE,
         payload: id,
-      })
-    }    
+      });
+    },
+    
+    startEdit: (id) => {
+      dispatch({
+        type : TODO_ACTIONS.START_EDIT,
+        payload: id,
+      });
+    },
+
+    cancelEdit: (id) => {
+      dispatch({
+        type : TODO_ACTIONS.CANCEL_EDIT,
+        payload: id,
+      });
+    },
+
+    saveTodo: (id, text) => {
+      dispatch({
+        type : TODO_ACTIONS.UPDATE,
+        payload: { id, text },
+      });
+    },
+
+
 
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
   };
