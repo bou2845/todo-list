@@ -6,7 +6,7 @@ function TodoItem({ todo }) {
   const [editText, setEditText] = useState(todo.text);
 
 
-  const handleDoubleClick = () => {
+  const handleEdit = () => {
     actions.startEdit(todo.id);
     setEditText(todo.text);
   };
@@ -45,10 +45,19 @@ function TodoItem({ todo }) {
           onKeyDown={handleKeyDown}
           autoFocus
         />
+
       ): (
-        <span onDoubleClick={handleDoubleClick}>{todo.text}</span>
+        <span onDoubleClick={handleEdit}>{todo.text}</span>
       )}
-    </div>
+      <div className="btn-container"></div>
+      {todo.isEditing ? (
+        // <button onClick={handleSave}>Save</button>
+        null
+      ): (
+        <button onClick={handleEdit}>Edit</button>
+      )}
+      <button onClick={() => actions.deleteTodo(todo.id)}>Delete</button>
+      </div>
   )
 }
 

@@ -43,3 +43,9 @@ body {
   text-decoration: line-through;
   margin-left: 10px;
 }
+
+.btn-container {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+}

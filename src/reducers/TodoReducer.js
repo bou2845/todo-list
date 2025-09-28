@@ -73,6 +73,12 @@ export const todoReducer = (state, action) => {
             : todo
         ),
       };
+
+    case TODO_ACTIONS.DELETE:
+      return {
+        ...state,
+        todos: state.todos.filter((todo) => todo.id !== action.payload),
+      };
     // TODO: Implémentez les autres actions
   }
 };

@@ -60,6 +60,12 @@ export const TodoProvider = ({ children }) => {
       });
     },
 
+    deleteTodo: (id) => {
+      dispatch({
+        type : TODO_ACTIONS.DELETE,
+        payload: id,
+      });
+    }
 
 
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
