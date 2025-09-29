@@ -30,6 +30,7 @@ function TodoItem({ todo }) {
 
 
   return (
+  <div className="todo-row">
     <div className={`todo-item ${todo.completed ? "completed" : ""}`}>
       <input
         type="checkbox"
@@ -42,7 +43,7 @@ function TodoItem({ todo }) {
           type="text"
           value={editText}
           onChange={handleChange}
-          onBlur={handleSave}     
+          onBlur={handleSave}
           onKeyDown={handleKeyDown}
           autoFocus
         />
@@ -50,13 +51,18 @@ function TodoItem({ todo }) {
         <span onDoubleClick={handleEdit}>{todo.text}</span>
       )}
 
-      <div className="action-buttons">
-        {!todo.isEditing && (
-          <button className="edit" onClick={handleEdit}>Edit</button>
-        )}
-        <button className="delete" onClick={() => actions.deleteTodo(todo.id)}>X</button>
-      </div>
+      {!todo.isEditing && (
+        <button className="icon-button edit" onClick={handleEdit}>
+          <i className="fas fa-pen"></i>
+        </button>
+      )}
     </div>
+
+    <button className="icon-button trash" onClick={() => actions.deleteTodo(todo.id)}>
+      <i className="fas fa-trash-alt"></i>
+    </button>
+  </div>
+
   )
 }
 
