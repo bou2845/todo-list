@@ -19,7 +19,7 @@ body {
 .todo-row {
   display: flex;
   align-items: center;
-  margin-bottom: 10px;
+  margin-bottom: 12px;
   height: 40px;
 }
 
@@ -28,8 +28,8 @@ body {
   flex: 1;
   display: flex;
   align-items: center;
-  border: 1px solid #888;
-  border-radius: 3px;
+  border: 1px solid #c0c0c0;
+  border-radius: 5px;
   padding-left: 10px;
   padding-right: 10px; 
   margin-bottom: 0; 
@@ -37,8 +37,8 @@ body {
 }
 
 .todo-item:hover {
-  border-color: #4b4b4b;
-  box-shadow: 2px 2px 6px rgba(41, 41, 41, 0.1);
+  border-color: #8d8d8d;
+  box-shadow: 2px 2px 6px rgba(165, 165, 165, 0.1);
 }
 
 .todo-item.completed {
@@ -46,11 +46,13 @@ body {
 }
 
 .todo-item span {
+  cursor: pointer;
   margin-left: 10px;
   flex: 1;
 }
 
 .todo-item.completed span {
+  color: #888;
   text-decoration: line-through;
   margin-left: 10px;
 }
@@ -89,14 +91,16 @@ body {
 .icon-button {
   background-color: transparent;
   border: none;
-  cursor: pointer;
   font-size: 18px;
   padding: 5px 10px;
   color: white;
-  display: flex;
   align-items: center;
   justify-content: center;
   transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.icon-button:hover {
+  cursor: pointer;
 }
 
 /* Crayon = bleu */
@@ -108,20 +112,13 @@ body {
 /* Poubelle = rouge */
 .trash {
   color:red;
-  border-radius: 3px;
   margin-left: 10px;
-  height: 100%;
 }
 
 /* 🔄 Animation au hover - crayon tourne */
 .edit:hover i {
   animation: wiggle 0.4s ease-in-out;
   color:#0075FF;
-}
-
-/* 🗑️ Animation au hover - poubelle s'ouvre */
-.trash:hover i {
-  animation: open-lid 0.3s ease-in-out forwards;
 }
 
 @keyframes wiggle {
@@ -132,21 +129,3 @@ body {
   100% { transform: rotate(0deg); }
 }
 
-.trash-bin {
-  color: red;
-  border: none;
-  padding: 5px;
-  border-radius: 5px;
-  cursor: pointer;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  height: 100%;
-  transition: background-color 0.2s ease;
-}
-
-
-.bin {
-  width: 24px;
-  height: 24px;
-}
