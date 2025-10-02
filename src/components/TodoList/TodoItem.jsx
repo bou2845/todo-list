@@ -39,12 +39,13 @@ function TodoItem({ todo }) {
       />
 
       {todo.isEditing ? (
-        <input
+        <input 
           type="text"
           value={editText}
           onChange={handleChange}
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
+          className="todo-input"
           autoFocus
         />
       ) : (
