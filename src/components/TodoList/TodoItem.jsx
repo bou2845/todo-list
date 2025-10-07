@@ -45,7 +45,7 @@ function TodoItem({ todo }) {
           onChange={handleChange}
           onBlur={handleSave}
           onKeyDown={handleKeyDown}
-          className="todo-input"
+          className="inputEdit"
           autoFocus
         />
       ) : (

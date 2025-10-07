@@ -26,6 +26,7 @@ body {
 .todo-item {
   flex: 1;
   display: flex;
+  gap:10px;
   align-items: center;
   border: 1px solid #c0c0c0;
   border-radius: 5px;
@@ -45,21 +46,25 @@ body {
 }
 
 .todo-item span {
-  cursor: pointer;
-  margin-left: 10px;
-  flex: 1;
+  cursor: text;
+  padding: 5px 7px;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.todo-item span:hover {
+  background-color: #EEEEEE;
 }
 
 .todo-item.completed span {
   color: #888;
   text-decoration: line-through;
-  margin-left: 10px;
+}
+.todo-item.completed span:hover {
+  background-color: #E0E0E0;
 }
 
-.todo-input {
-  font-size: 16px;  
-  margin-left: 10px; 
-}
+
 
 .empty-state {
   text-align: center;
@@ -72,7 +77,7 @@ body {
 
 .stat-container {
   text-align: center;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
   padding: 12px;
   background: rgb(238, 238, 238);
   border-radius: 8px;
@@ -103,7 +108,7 @@ body {
   justify-content: center;
   gap: 10px;
   flex-wrap: wrap;
-  margin-bottom: 15px;
+  margin-bottom: 16px;
 }
 
 .filter-button {
@@ -112,7 +117,7 @@ body {
   border-radius: 20px;
   background: #fff;
   cursor: pointer;
-  font-size: 15.5px;
+  font-size: 16px;
   transition: all .2s ease;
 }
 
@@ -133,28 +138,23 @@ body {
 }
 
 
-.addForm {
-  display: none;
-  margin-top: 20px;
-  margin-bottom: 20px;
-  border: 1px solid #888;
-  padding: 10px;
-  border-radius: 5px;
+
+.inputEdit {
+  border:0;
+  width: 100%;
+  font-size: 16px;
+  padding: 5px 7px;
+  font-family:system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
 }
 
-.btnRoundLARGE {
-  display: block;
-  margin: 0 auto;
-  margin-top: 20px;
-  padding: 10px 20px;
-  font-size: 35px;
-  background-color: #28a745;
-  color: white;
-  border: none;
-  border-radius: 50px;
-  cursor: pointer;
+.inputEdit:focus {
+  outline: none;
 }
 
+.todo-item:has(.inputEdit:focus) {
+  border: 2px solid #0075FF;
+  box-shadow: 2px 2px 6px rgba(0, 117, 255, 0.2);
+}
 
 .icon-button {
   background-color: transparent;

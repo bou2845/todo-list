@@ -28,29 +28,24 @@ function TodoForm(){
     };
 
 
-    const closeForm = () => {
-        const form = document.getElementsByClassName('addForm')[0];
-        const btnAddToDo = document.getElementsByClassName('btnAddToDo')[0];
-        form.style.display = 'none';
-        btnAddToDo.style.display = 'block';
-    }
-
 
 
     return (
-        <form className="addForm" onSubmit={handleSubmit}>
-            <input
-                type="text"
-                value={inputText}
-                onChange={handleChange}
-                placeholder="Ajouter une nouvelle tâche..."
-            />
-            <div className="btn-container">
-                <button id="btnAddSubmit" disabled type="submit">Add</button>
-                <button onClick={closeForm}>Close</button>
-            </div>
-            
-        </form>
+        <div className="todo-row">
+            <form className="todo-item addForm" onSubmit={handleSubmit}>
+                <input
+                    type="text"
+                    value={inputText}
+                    onChange={handleChange}
+                    className="inputEdit"
+                    placeholder="Ajouter une nouvelle tâche..."
+                />
+                <div className="btn-container">
+                    <button id="btnAddSubmit" disabled type="submit">Add</button>
+                </div>
+                
+            </form>
+        </div>
     );
 }
 export default TodoForm;

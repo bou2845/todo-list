@@ -8,17 +8,6 @@ function TodoList() {
 
   const { total, completed, remaining } = selectors.getStats();
 
-  const showAddForm = () => {
-    const form = document.getElementsByClassName('addForm')[0];
-    const btnAddToDo = document.getElementsByClassName('btnAddToDo')[0];
-    if (form.style.display === 'none' || !form.style.display) {
-      form.style.display = 'flex';
-      btnAddToDo.style.display = 'none';
-    } else {
-      form.style.display = 'none';
-      btnAddToDo.style.display = 'block';
-    }
-  }
 
   return (
     <div className="todo-container">
@@ -37,7 +26,7 @@ function TodoList() {
           ></div>
         </div>
       </div>
-
+        
       <div className="filter-container">
         <button
           className={`filter-button ${state.filter === "all" ? "active" : ""}`}
@@ -57,7 +46,7 @@ function TodoList() {
           Completed <span className="filter-count">({completed})</span>
         </button>
       </div>
-
+      <TodoForm />
       {total === 0 ? (
       <div className="empty-state">
         <p>No tasks !</p>
@@ -68,9 +57,7 @@ function TodoList() {
         ))
       )} 
 
-      <TodoForm />
 
-      <button className="btnRoundLARGE btnAdd" onClick={showAddForm}>+</button>
     </div>
   );
 }
