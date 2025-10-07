@@ -5,9 +5,6 @@ function TodoForm(){
     const [inputText, setInputText] = useState(""); // champ texte local
     const { actions } = useTodoContext(); 
 
-
-
-
     const handleChange = (e) => {
         const btnAddSubmit = document.getElementById('btnAddSubmit');
         setInputText(e.target.value);
@@ -27,9 +24,6 @@ function TodoForm(){
 
     };
 
-
-
-
     return (
         <div className="todo-row">
             <form className="todo-item addForm" onSubmit={handleSubmit}>
@@ -38,7 +32,7 @@ function TodoForm(){
                     value={inputText}
                     onChange={handleChange}
                     className="inputEdit"
-                    placeholder="Ajouter une nouvelle tâche..."
+                    placeholder="Add a new task..."
                 />
                 <div className="btn-container">
                     <button id="btnAddSubmit" disabled type="submit">Add</button>

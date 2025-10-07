@@ -47,15 +47,21 @@ function TodoList() {
         </button>
       </div>
       <TodoForm />
-      {total === 0 ? (
-      <div className="empty-state">
-        <p>No tasks !</p>
-      </div>
+      {(
+        (total === 0 && state.filter === "all") ||
+        (remaining === 0 && state.filter === "active") ||
+        (completed === 0 && state.filter === "completed")
+      ) ? (
+        <div className="empty-state">
+          {state.filter === "all" && <span>No tasks !</span>}
+          {state.filter === "active" && <span>All tasks are completed</span>}
+          {state.filter === "completed" && <span>No completed tasks</span>}
+        </div>
       ) : (
         todos.map((todo) => (
           <TodoItem key={todo.id} todo={todo} />
         ))
-      )} 
+      )}
 
 
     </div>
