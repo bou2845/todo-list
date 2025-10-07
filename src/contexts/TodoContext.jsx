@@ -65,7 +65,14 @@ export const TodoProvider = ({ children }) => {
         type : TODO_ACTIONS.DELETE,
         payload: id,
       });
-    }
+    },
+
+    setFilter: (filter) => {
+      dispatch({
+        type : TODO_ACTIONS.SET_FILTER,
+        payload : filter,
+      });
+    },
 
 
     // TODO: Ajoutez les autres méthodes pour les actions définies dans le reducer
@@ -82,6 +89,13 @@ export const TodoProvider = ({ children }) => {
         default:
           return state.todos;
       }
+    },
+
+    getStats: () => {
+      const total = state.todos.length;
+      const completed = state.todos.filter((todo) => todo.completed).length;
+      const remaining = total - completed;
+      return { total, completed, remaining };
     },
   };
 

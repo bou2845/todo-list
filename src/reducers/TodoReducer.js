@@ -79,6 +79,12 @@ export const todoReducer = (state, action) => {
         ...state,
         todos: state.todos.filter((todo) => todo.id !== action.payload),
       };
+
+    case TODO_ACTIONS.SET_FILTER:
+      return {
+        ...state,
+        filter: action.payload,
+      }
     // TODO: Implémentez les autres actions
   }
 };

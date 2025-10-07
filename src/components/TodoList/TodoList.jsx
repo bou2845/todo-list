@@ -3,12 +3,10 @@ import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
 
 function TodoList() {
-  const { selectors } = useTodoContext();
+  const { state, selectors, actions } = useTodoContext();
   const todos = selectors.getTodos();
 
-  const total = todos.length;
-  const completed = todos.filter((todo) => todo.completed).length;
-  const remaining = total - completed;
+  const { total, completed, remaining } = selectors.getStats();
 
   const showAddForm = () => {
     const form = document.getElementsByClassName('addForm')[0];
@@ -26,7 +24,7 @@ function TodoList() {
     <div className="todo-container">
       <h2>My todo list</h2>
 
-      <div className="todo-stat">
+      <div className="stat-container">
         <p>
           <strong>{completed} / {total}</strong> tasks completed 
           {total > 0 && (
@@ -40,9 +38,35 @@ function TodoList() {
         </div>
       </div>
 
-      {todos.map((todo) => (
-        <TodoItem key={todo.id} todo={todo} />
-      ))}
+      <div className="filter-container">
+        <button
+          className={`filter-button ${state.filter === "all" ? "active" : ""}`}
+          onClick={() => actions.setFilter("all")} >
+          All <span className="filter-count">({total})</span>
+        </button>
+
+        <button
+          className={`filter-button ${state.filter === "active" ? "active" : ""}`}
+          onClick={() => actions.setFilter("active")} >
+          Active <span className="filter-count">({remaining})</span>
+        </button>
+
+        <button
+          className={`filter-button ${state.filter === "completed" ? "active" : ""}`}
+          onClick={() => actions.setFilter("completed")} >
+          Completed <span className="filter-count">({completed})</span>
+        </button>
+      </div>
+
+      {total === 0 ? (
+      <div className="empty-state">
+        <p>No tasks !</p>
+      </div>
+      ) : (
+        todos.map((todo) => (
+          <TodoItem key={todo.id} todo={todo} />
+        ))
+      )} 
 
       <TodoForm />
 

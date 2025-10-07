@@ -61,15 +61,24 @@ body {
   margin-left: 10px; 
 }
 
-.todo-stat {
+.empty-state {
   text-align: center;
-  margin-bottom: 20px;
+  padding: 20px;
+  background-color: rgb(238, 238, 238) ;
+  color: #868686;
+  border: 2px dashed #c0c0c0;
+  border-radius: 7px;
+}
+
+.stat-container {
+  text-align: center;
+  margin-bottom: 15px;
   padding: 12px;
   background: rgb(238, 238, 238);
   border-radius: 8px;
 }
 
-.todo-stat p {
+.stat-container p {
   margin: 0;
   font-size: 16px;
 }
@@ -87,6 +96,34 @@ body {
   height: 100%;
   background-color: #28a745;
   transition: width 0.3s ease; 
+}
+
+.filter-container {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 15px;
+}
+
+.filter-button {
+  border: 2px solid rgb(238, 238, 238);
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: #fff;
+  cursor: pointer;
+  font-size: 15.5px;
+  transition: all .2s ease;
+}
+
+.filter-button.active {
+  border: 0px;
+  background: #0075FF;
+  color: white;
+}
+
+.filter-count {
+  font-size: 12px;
 }
 
 .btn-container {
