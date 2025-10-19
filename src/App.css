@@ -68,6 +68,10 @@ body {
   color:  #28a745;
 }
 
+.form-status.error {
+  color: red;
+}
+
 .empty-state {
   text-align: center;
   padding: 20px;

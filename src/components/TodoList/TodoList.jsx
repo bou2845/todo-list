@@ -19,18 +19,19 @@ function TodoList() {
           {total > 0 && (
             <> <strong> • {remaining}</strong> remaining </>)}
         </p>
-        {(
-        state.loading
-        ) ? (
+        {state.error !== null ? (
+          <span className="form-status error"><strong>Error loading todos</strong></span>
+        ) : state.loading ? (
           <span className="form-status"><strong>Loading...</strong></span>
         ) : (
           <div className="todo-progress-bar">
-            <div 
-              className="todo-progress-fill" 
+            <div
+              className="todo-progress-fill"
               style={{ width: total === 0 ? "0%" : `${(completed / total) * 100}%` }}
             ></div>
           </div>
         )}
+
       </div>
       
       <div className="filter-container">
