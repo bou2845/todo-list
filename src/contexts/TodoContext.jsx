@@ -4,6 +4,8 @@ import {
   todoReducer,
   initialState as todoInitialState,
 } from "../reducers/TodoReducer";
+import { useTodoApi } from "../hooks/useTodoApi";
+
 
 const TodoContext = createContext();
 
@@ -18,18 +20,56 @@ export const useTodoContext = () => {
 export const TodoProvider = ({ children }) => {
   const [state, dispatch] = useReducer(todoReducer, todoInitialState);
 
+  const {
+    todos: apiTodos,
+    loading: apiLoading,
+    error: apiError,
+    apiFetchTodos,
+    apiAddTodo,
+    apiUpdateTodo,
+    apiDeleteTodo,
+  } = useTodoApi();
+
+
+  useEffect(() => {
+    const loadTodos = async () => {
+      dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: true });
+      dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
+  
+      try {
+        const todosFromApi = await apiFetchTodos();
+        console.log("Todos récupérés depuis API :", todosFromApi);
+        dispatch({ type: TODO_ACTIONS.SET_TODOS, payload: todosFromApi });
+      } catch (err) {
+        dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message });
+        console.error("Erreur API :", err);
+      } finally {
+        dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: false });
+      }
+    };
+  
+    loadTodos();
+  }, []); 
+  
+
+  
   // Action creators avec mise à jour optimiste
   const actions = {
-    addTodo: (text) => {
-      dispatch({
-        type: TODO_ACTIONS.ADD,
-        payload: {
-          id: Date.now(),
-          text,
-          isEditing: false,
-          completed: false,
-        },
-      });
+    addTodo: async (text) => {
+      dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: true });
+      dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
+
+      const previousTodos = state.todos;
+      try {
+        const newTodo = await apiAddTodo(text, previousTodos);
+        dispatch({ type: TODO_ACTIONS.ADD, payload: newTodo });
+        console.log("Todo ajouté:", newTodo);
+      } catch (err) {
+        dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message });
+        dispatch({ type: TODO_ACTIONS.SET_TODOS, payload: apiTodos });
+      } finally {
+        dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: false });
+      }
     },
 
     toggleTodo: (id) => {
@@ -53,12 +93,28 @@ export const TodoProvider = ({ children }) => {
       });
     },
 
-    saveTodo: (id, text) => {
-      dispatch({
-        type : TODO_ACTIONS.UPDATE,
-        payload: { id, text },
-      });
+    saveTodo: async (id, text) => {
+      dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: true });
+      dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: null });
+    
+      const previousTodos = state.todos;
+    
+      try {
+        dispatch({
+          type: TODO_ACTIONS.UPDATE,
+          payload: { id, text },
+        });
+    
+        await apiUpdateTodo(id, { todo: text });
+    
+      } catch (err) {
+        dispatch({ type: TODO_ACTIONS.SET_ERROR, payload: err.message });
+        dispatch({ type: TODO_ACTIONS.SET_TODOS, payload: previousTodos });
+      } finally {
+        dispatch({ type: TODO_ACTIONS.SET_LOADING, payload: false });
+      }
     },
+    
 
     deleteTodo: (id) => {
       dispatch({
@@ -100,7 +156,11 @@ export const TodoProvider = ({ children }) => {
   };
 
   const value = {
-    state,
+    state: {
+      ...state,
+      loading: apiLoading,
+      error: apiError,
+    },
     actions,
     selectors,
   };

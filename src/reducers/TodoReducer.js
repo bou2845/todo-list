@@ -1,3 +1,5 @@
+import { act } from "react";
+
 export const TODO_ACTIONS = {
   ADD: "ADD",
   UPDATE: "UPDATE",
@@ -7,17 +9,15 @@ export const TODO_ACTIONS = {
   CANCEL_EDIT: "CANCEL_EDIT",
   SET_TODOS: "SET_TODOS",
   SET_FILTER: "SET_FILTER",
-
+  SET_LOADING: "SET_LOADING",
+  SET_ERROR: "SET_ERROR"
 };
 
 export const initialState = {
-  todos: [
-    { id: 1, text: "Apprendre React", isEditing: false, completed: true },
-    { id: 2, text: "Faire la vaisselle", isEditing: false, completed: false },
-    { id: 3, text: "Jouer à FIFA", isEditing: false, completed: false },
-    { id: 4, text: "Appeler ma maman", isEditing: false, completed: false },
-  ],
+  todos: [],
   filter: "all", // all, active, completed
+  loading: false,
+  error: null,
 };
 
 export const todoReducer = (state, action) => {
@@ -84,6 +84,18 @@ export const todoReducer = (state, action) => {
       return {
         ...state,
         filter: action.payload,
+      };
+
+    case TODO_ACTIONS.SET_LOADING:
+      return {
+        ...state,
+        loading: action.payload,
+      };
+    
+    case TODO_ACTIONS.SET_ERROR:
+      return {
+        ...state,
+        error: action.payload,
       }
     // TODO: Implémentez les autres actions
   }
