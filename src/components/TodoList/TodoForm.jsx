@@ -1,5 +1,7 @@
 import { useState} from "react";
 import { useTodoContext } from "../../contexts/TodoContext";
+import { Trans, t } from "@lingui/macro";
+
 
 function TodoForm(){
     const [inputText, setInputText] = useState(""); // champ texte local
@@ -32,10 +34,10 @@ function TodoForm(){
                     value={inputText}
                     onChange={handleChange}
                     className="inputEdit"
-                    placeholder="Add a new task..."
+                    placeholder={t`Ajoutez une nouvelle tâche...`}
                 />
                 <div className="btn-container">
-                    <button id="btnAddSubmit" disabled type="submit">Add</button>
+                    <button id="btnAddSubmit" disabled type="submit"><Trans>Ajouter</Trans></button>
                 </div>
                 
             </form>

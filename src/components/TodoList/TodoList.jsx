@@ -1,4 +1,5 @@
 import { useTodoContext } from "../../contexts/TodoContext";
+import { Trans } from "@lingui/macro";
 import TodoItem from "./TodoItem";
 import TodoForm from "./TodoForm";
 
@@ -11,18 +12,18 @@ function TodoList() {
 
   return (
     <div className="todo-container">
-      <h2>My todo list</h2>
+      <h2><Trans>Ma liste de tâche</Trans></h2>
 
       <div className="stat-container">
         <p>
-          <strong>{completed} / {total}</strong> tasks completed 
+          <strong>{completed} / {total}</strong> <Trans>tâches terminées</Trans>
           {total > 0 && (
-            <> <strong> • {remaining}</strong> remaining </>)}
+            <> <strong> • {remaining}</strong> <Trans>restantes</Trans> </>)}
         </p>
         {state.error !== null ? (
-          <span className="form-status error"><strong>Error loading todos</strong></span>
+          <span className="form-status error"><strong><Trans>Erreur de chargement des tâches</Trans></strong></span>
         ) : state.loading ? (
-          <span className="form-status"><strong>Loading...</strong></span>
+          <span className="form-status"><strong><Trans>Chargement...</Trans></strong></span>
         ) : (
           <div className="todo-progress-bar">
             <div
@@ -38,19 +39,19 @@ function TodoList() {
         <button
           className={`filter-button ${state.filter === "all" ? "active" : ""}`}
           onClick={() => actions.setFilter("all")} >
-          All <span className="filter-count">({total})</span>
+          <Trans>Toutes</Trans> <span className="filter-count">({total})</span>
         </button>
 
         <button
           className={`filter-button ${state.filter === "active" ? "active" : ""}`}
           onClick={() => actions.setFilter("active")} >
-          Active <span className="filter-count">({remaining})</span>
+          <Trans>Actives</Trans> <span className="filter-count">({remaining})</span>
         </button>
 
         <button
           className={`filter-button ${state.filter === "completed" ? "active" : ""}`}
           onClick={() => actions.setFilter("completed")} >
-          Completed <span className="filter-count">({completed})</span>
+          <Trans>Terminées</Trans> <span className="filter-count">({completed})</span>
         </button>
       </div>
       <TodoForm />
@@ -60,9 +61,9 @@ function TodoList() {
         (completed === 0 && state.filter === "completed")
       ) ? (
         <div className="empty-state">
-          {state.filter === "all" && <span>No tasks !</span>}
-          {state.filter === "active" && <span>All tasks are completed</span>}
-          {state.filter === "completed" && <span>No completed tasks</span>}
+          {state.filter === "all" && <span><Trans>Aucune tâche !</Trans></span>}
+          {state.filter === "active" && <span><Trans>Aucune tâche active</Trans></span>}
+          {state.filter === "completed" && <span><Trans>Aucune tâche terminée</Trans></span>}
         </div>
       ) : (
         todos.map((todo) => (
