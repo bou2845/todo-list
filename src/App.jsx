@@ -1,9 +1,11 @@
 import './App.css'
 import TodoList from './components/TodoList/TodoList.jsx'
-import { useTodoContext } from './contexts/TodoContext'
+import { Routes, Route, Navigate } from 'react-router-dom';
+import { PATHS } from './paths';
+import PageNotFound from './components/ErrorPages/PageNotFound.jsx';
+
 
 function App() {
-  const { state, selectors } = useTodoContext()
 
   return (
     <>
@@ -12,7 +14,13 @@ function App() {
       </header>
 
       <div id="view-container">
-        <TodoList/>
+        <Routes>
+          <Route path={PATHS.TODOS.href} element={<TodoList />} />
+
+          <Route path="/" element={<Navigate to={PATHS.TODOS.href} replace />} />
+
+          <Route path="/*" element={<PageNotFound />} />
+        </Routes>
       </div>
 
       <p className="copyrigths">
