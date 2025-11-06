@@ -64,3 +64,12 @@ msgstr "Completed"
 #: src/components/TodoList/TodoList.jsx:42
 msgid "Toutes"
 msgstr "All"
+
+
+#: src/components/Header/Navbar.jsx:6
+msgid "Accueil"
+msgstr "Home"
+
+#: src/components/Header/Navbar.jsx:8
+msgid "Tâches"
+msgstr "Tasks"
