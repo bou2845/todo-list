@@ -59,7 +59,7 @@ function TodoItem({ todo }) {
       )}
     </div>
 
-    <button className="icon-button trash" onClick={() => actions.deleteTodo(todo.id)}>
+    <button className="icon-button trash" onClick={() => actions.archiveTodo(todo.id)}>
       <i className="fas fa-trash-alt"></i>
     </button>
   </div>

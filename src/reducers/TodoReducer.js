@@ -3,7 +3,8 @@ import { act } from "react";
 export const TODO_ACTIONS = {
   ADD: "ADD",
   UPDATE: "UPDATE",
-  DELETE: "DELETE",
+  DELETE: "DELETE", // Suppression définitive
+  ARCHIVE: "ARCHIVE", // Mettre en archive (basculer isArchived)
   TOGGLE: "TOGGLE",
   START_EDIT: "START_EDIT",
   CANCEL_EDIT: "CANCEL_EDIT",
@@ -25,13 +26,15 @@ export const todoReducer = (state, action) => {
     case TODO_ACTIONS.SET_TODOS:
       return {
         ...state,
-        todos: action.payload,
+        // S'assurer que les todos chargés ont une propriété isArchived
+        todos: action.payload.map(todo => ({ ...todo, isArchived: false })),
       };
 
     case TODO_ACTIONS.ADD:
       return {
         ...state,
-        todos: [...state.todos, action.payload],
+        // Ajouter un nouveau todo avec isArchived: false par défaut
+        todos: [...state.todos, { ...action.payload, isArchived: false }],
       };
 
     case TODO_ACTIONS.TOGGLE:
@@ -74,16 +77,26 @@ export const todoReducer = (state, action) => {
         ),
       };
 
-    case TODO_ACTIONS.DELETE:
+    case TODO_ACTIONS.DELETE: // Suppression définitive
       return {
         ...state,
         todos: state.todos.filter((todo) => todo.id !== action.payload),
+      };
+    
+    case TODO_ACTIONS.ARCHIVE: // Bascule l'état d'archivage
+      return {
+        ...state,
+        todos: state.todos.map((todo) =>
+          todo.id === action.payload
+            ? { ...todo, isArchived: !todo.isArchived } // Bascule la propriété
+            : todo
+        ),
       };
 
     case TODO_ACTIONS.SET_FILTER:
       return {
         ...state,
-        filter: action.payload,
+        archiveFilter: action.payload,
       };
 
     case TODO_ACTIONS.SET_LOADING:
@@ -97,6 +110,8 @@ export const todoReducer = (state, action) => {
         ...state,
         error: action.payload,
       }
-    // TODO: Implémentez les autres actions
+    
+    default:
+      return state;
   }
 };
